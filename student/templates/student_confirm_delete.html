@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Student</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .warning { color: red; font-weight: bold; }
+        form { margin-top: 20px; }
+        button { background: red; color: white; padding: 8px 15px; border: none; }
+        a { margin-left: 15px; }
+    </style>
+</head>
+<body>
+    <h1>⚠️ Delete Student</h1>
+    <p class="warning">Are you sure you want to delete <b>{{ student.first_name }} {{ student.last_name }}</b>?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">🗑 Confirm Delete</button>
+        <a href="{% url 'student_list' %}">❌ Cancel</a>
+    </form>
+</body>
+</html>
